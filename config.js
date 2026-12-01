@@ -7,13 +7,13 @@ const USER_CONFIG = {
   role: "Undergraduate Student",
   university: "Peking University",
   email: "keli@stu.pku.edu.cn",
-  bio: "I am Ke Li, a third-year CS undergraduate in the Turing Class at Peking University.\n\nMy research interests lie broadly in **Efficient AI and ML Systems**. I am interested in understanding how modern AI models and workloads behave, identifying opportunities for efficiency improvements, and translating these insights into practical algorithms and systems.\n\nPreviously, my research has focused on efficient multimodal and long-context inference, including adaptive computation scheduling for long-video understanding and KV-cache compression for reasoning VLMs.",
+  bio: "I am Ke Li, a third-year CS undergraduate in the Turing Class at Peking University.\n\nMy research interests lie broadly in **Efficient AI and ML Systems**. I am interested in understanding how modern AI models and workloads behave, identifying opportunities for efficiency improvements, and translating these insights into practical algorithms and systems.\n\nPreviously, my research has focused on efficient multimodal and long-context inference, including adaptive computation scheduling for long-video understanding and KV-cache compression for reasoning VLMs.\n\nIf you are interested in discussing related topics, feel free to send me an email!",
   researchInterests: [],
   sidebarBio: "",
   location: "", // Add your preferred public location here.
-  affiliationLink: "", // Optional university or department page.
+  affiliationLink: "https://www.pku.edu.cn", // Optional university or department page.
   photo: "assets/photo.jpg",
-  contactIntro: "Please feel free to reach out if you are interested in chatting with me!",
+  contactIntro: "",
 
   // Short numbers shown below the introduction. Keep empty to hide this block.
   stats: [],
