@@ -1,4 +1,4 @@
-// Minimal Light's HTML layout, populated from the existing site configuration.
+// Academic homepage content, kept separate from presentation.
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -33,6 +33,9 @@ function authorLine(authors, name) {
 }
 
 function populateHomepage(cfg) {
+  document.getElementById("current-year").textContent = new Date().getFullYear();
+  const interests = cfg.researchInterests || [];
+  document.getElementById("research-interests").innerHTML = interests.length ? `<strong>Research Interests:</strong> ${interests.map(escapeHtml).join("; ")}.` : "";
   document.querySelectorAll("[data-config]").forEach((element) => {
     element.textContent = cfg[element.dataset.config] || "";
   });
@@ -79,7 +82,7 @@ function populateHomepage(cfg) {
 
   const news = cfg.news || [];
   showSection("news", news.length > 0);
-  document.getElementById("cfg-news").innerHTML = news.map((item) => `<li><strong>[${escapeHtml(item.date)}]</strong> ${escapeHtml(item.text)}</li>`).join("");
+  document.getElementById("cfg-news").innerHTML = [...news].sort((a, b) => b.date.localeCompare(a.date)).map((item) => `<li><strong>${escapeHtml(item.date)}:</strong> ${escapeHtml(item.text)}</li>`).join("");
 
   const experiences = cfg.experience || [];
   showSection("experiences", experiences.length > 0);
@@ -91,12 +94,18 @@ function populateHomepage(cfg) {
 
   const projects = cfg.projects || [];
   showSection("projects", projects.length > 0);
-  document.getElementById("cfg-projects").innerHTML = projects.map((item) => `<article class="project-item">
+  document.getElementById("cfg-projects").innerHTML = projects.map((item) => `<article class="pub-row project-item${item.image ? "" : " no-thumbnail"}">
+    ${safeUrl(item.image) ? `<div class="abbr"><a href="${escapeHtml(safeUrl(item.image))}"><img class="teaser" src="${escapeHtml(safeUrl(item.image))}" alt="${escapeHtml(item.imageAlt || item.name)}" loading="lazy"></a></div>` : ""}
+    <div class="project-text">
     <h3>${link(item.name, item.url) || escapeHtml(item.name)}</h3>
     <p>${escapeHtml(item.desc)}</p>
     <p class="project-tags">${(item.tags || []).map(escapeHtml).join(" · ")}</p>
-    ${item.url ? `<p class="project-link">${link("Project repository", item.url)}</p>` : ""}
-  </article>`).join("");
+    <p class="project-link">${[link("Code / Demos", item.url), link("Paper", item.paper)].filter(Boolean).join(" | ")}</p>
+    </div></article>`).join("");
+
+  const honors = cfg.honors || [];
+  showSection("honors", honors.length > 0);
+  document.getElementById("cfg-honors").innerHTML = [...honors].sort((a, b) => b.date.localeCompare(a.date)).map((item) => `<li><span class="award-date">${escapeHtml(item.date)}</span><span><strong>${escapeHtml(item.title)}</strong>, ${escapeHtml(item.detail)}</span></li>`).join("");
 
   const education = cfg.education || [];
   showSection("education", education.length > 0);

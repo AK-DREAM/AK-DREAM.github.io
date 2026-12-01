@@ -7,7 +7,8 @@ const USER_CONFIG = {
   role: "Undergraduate Student",
   university: "Peking University",
   email: "keli@stu.pku.edu.cn",
-  bio: "I am a third-year undergraduate student in the Turing Class at School of EECS, Peking University. My research interests include multimodal AI, efficient inference algorithms, and machine learning systems.",
+  bio: "I am a third-year undergraduate student in the Turing Class at School of EECS, Peking University.",
+  researchInterests: ["Multimodal AI", "Efficient inference algorithms", "Machine learning systems"],
   photo: "assets/photo.jpg",
   contactIntro: "Please feel free to reach out if you are interested in chatting with me!",
 
@@ -77,6 +78,9 @@ const USER_CONFIG = {
   projects: [
     {
       name: "DIRECT-Claw",
+      image: "assets/projects/direct.png",
+      imageAlt: "DIRECT-Claw framework with Screenwriter, Director, and Editor agents.",
+      paper: "https://arxiv.org/abs/2604.04875",
       desc: "A hierarchical multi-agent framework that creates video mashups from user instructions, raw footage, and music while optimizing visual continuity and auditory alignment.",
       tags: ["Multimodal AI", "Multi-Agent Systems", "Video Editing"],
       url: "https://github.com/AK-DREAM/DIRECT-Claw",
@@ -134,6 +138,12 @@ const USER_CONFIG = {
       badge: "Award",
       text: "Won a gold medal in the 2023 National Olympiad in Informatics (NOI) and was admitted to the Turing Class at Peking University.",
     },
+  ],
+
+  honors: [
+    { date: "2025.09", title: "John Hopcroft Scholarship", detail: "Peking University, 2024–2025 academic year" },
+    { date: "2024", title: "Gold Medal", detail: "ICPC Asia Shenyang Regional Contest" },
+    { date: "2023.07", title: "Gold Medal (11th nationwide)", detail: "National Olympiad in Informatics (NOI), China" },
   ],
 
   education: [

@@ -2,10 +2,12 @@
 
 Live site: [ak-dream.github.io](https://ak-dream.github.io/).
 
-This site adapts the official **HTML version** of
-[yaoyao-liu/minimal-light](https://github.com/yaoyao-liu/minimal-light).
-The original theme's compiled styles and CC0 license are kept under
-`assets/vendor/minimal-light/`. Local layout adjustments live in `style.css`.
+The current layout is inspired by
+[Zhicheng Yang's academic homepage](https://yangzhch6.github.io/) and its
+[source](https://github.com/yangzhch6/yangzhch6.github.io): a top navigation bar,
+profile sidebar, compact lists, and illustrated publication/project rows.
+Presentation lives in `style.css`; old Minimal Light vendor assets are retained
+for provenance but are no longer loaded.
 The site is static HTML/CSS/JavaScript; no Jekyll build is required.
 
 ## Editing content
@@ -14,9 +16,11 @@ Edit `config.js`. Its existing format is preserved:
 
 - Basic fields update the sidebar and About Me.
 - `news` is displayed in the order written; put new items first.
-- `publications` fills **Publications and Preprints**.
+- `publications` fills **Publications**, including both accepted papers and preprints.
+- `researchInterests` lists research interests below the introduction.
+- `honors` fills **Honors and Awards**, sorted by date descending.
 - `experience` fills **Experiences** (optional `advisor` is supported).
-- `projects` fills the independent **Projects** section.
+- `projects` fills **Projects**; `image`, `imageAlt`, and `paper` supply illustrations and paper links.
 - `education` fills **Education**.
 - `contactIntro` updates the contact paragraph.
 - Use `[]` to hide a section and `""` to hide an optional link.
