@@ -19,10 +19,12 @@ Edit `config.js`. Its existing format is preserved:
 - `publications` fills **Publications**, including both accepted papers and preprints.
 - `researchInterests` lists research interests below the introduction.
 - `honors` fills **Honors and Awards**, sorted by date descending.
-- `experience` fills **Experiences** (optional `advisor` is supported).
+- `experience` fills **Internships**, headed by institution (optional `advisor` is supported).
 - `projects` fills **Projects**; `image`, `imageAlt`, and `paper` supply illustrations and paper links.
 - `education` fills **Education**.
 - `contactIntro` updates the contact paragraph.
+- `bio` supports paragraph breaks (`\n\n`) and bold text (`**text**`).
+- `sidebarBio`, `location`, and `affiliationLink` configure the sidebar. Empty URLs remain unset; `links.scholar`, `links.linkedin`, and `links.website` are ready to fill.
 - Use `[]` to hide a section and `""` to hide an optional link.
 
 ## Adding a paper figure

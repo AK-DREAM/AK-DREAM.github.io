@@ -39,25 +39,35 @@ function populateHomepage(cfg) {
   document.querySelectorAll("[data-config]").forEach((element) => {
     element.textContent = cfg[element.dataset.config] || "";
   });
+  document.getElementById("about-bio").innerHTML = String(cfg.bio).split(/\n\s*\n/).map(paragraph => `<p>${escapeHtml(paragraph).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`).join("");
   document.title = `${cfg.name} | ${cfg.university}`;
-  document.querySelector('meta[name="description"]').content = cfg.bio;
+  document.querySelector('meta[name="description"]').content = cfg.bio.replace(/\*\*/g, "").replace(/\n+/g, " ");
   document.querySelector('meta[property="og:title"]').content = document.title;
-  document.querySelector('meta[property="og:description"]').content = cfg.bio;
+  document.querySelector('meta[property="og:description"]').content = document.querySelector('meta[name="description"]').content;
 
   const photo = document.getElementById("profile-photo");
   photo.parentElement.hidden = !safeUrl(cfg.photo);
   if (safeUrl(cfg.photo)) photo.src = safeUrl(cfg.photo);
   photo.alt = cfg.name;
-  const email = document.getElementById("profile-email");
-  email.hidden = !cfg.email;
-  email.textContent = cfg.email || "";
-  if (cfg.email) email.href = `mailto:${cfg.email}`;
 
   const labels = { cv: "CV", github: "GitHub", scholar: "Google Scholar", twitter: "X / Twitter", linkedin: "LinkedIn" };
   const contacts = Object.entries(labels)
     .map(([key, label]) => link(label, cfg.links?.[key]))
     .filter(Boolean);
-  document.getElementById("profile-links").innerHTML = contacts.join('<span aria-hidden="true"> / </span>');
+  const detail = (icon, content) => `<li><i class="${icon}" aria-hidden="true"></i><span>${content}</span></li>`;
+  const optionalLink = (label, url) => link(label, url) || `<span class="unfilled-link">${escapeHtml(label)}</span>`;
+  document.getElementById("profile-links").innerHTML = [
+    detail("fa-solid fa-user-graduate", escapeHtml(cfg.role)),
+    detail("fa-solid fa-building-columns", optionalLink(cfg.university, cfg.affiliationLink)),
+    cfg.location ? detail("fa-solid fa-location-dot", escapeHtml(cfg.location)) : "",
+    cfg.email ? detail("fa-solid fa-envelope", link(`Email (${cfg.email})`, `mailto:${cfg.email}`)) : "",
+    detail("fa-brands fa-github", optionalLink("GitHub", cfg.links?.github)),
+    detail("fa-solid fa-graduation-cap", optionalLink("Google Scholar", cfg.links?.scholar)),
+    cfg.links?.cv ? detail("fa-regular fa-file-pdf", link("CV", cfg.links.cv)) : "",
+    cfg.links?.linkedin ? detail("fa-brands fa-linkedin", link("LinkedIn", cfg.links.linkedin)) : "",
+    cfg.links?.twitter ? detail("fa-brands fa-x-twitter", link("X / Twitter", cfg.links.twitter)) : "",
+    cfg.links?.website ? detail("fa-solid fa-link", link("Website", cfg.links.website)) : "",
+  ].join("");
   document.getElementById("contact-links").innerHTML = [link("Email", cfg.email ? `mailto:${cfg.email}` : ""), ...contacts].filter(Boolean).join(' · ');
   document.getElementById("contact-intro").textContent = cfg.contactIntro || "Please feel free to reach out!";
   showSection("contact", Boolean(cfg.email || contacts.length));
@@ -75,7 +85,7 @@ function populateHomepage(cfg) {
         <div class="title">${title}</div>
         <div class="author">${authorLine(paper.authors, cfg.name)}</div>
         <div class="periodical"><em>${escapeHtml(paper.venue)}</em></div>
-        <div class="links">${Object.entries(paper.links || {}).map(([label, url]) => link(label === "pdf" ? "PDF" : label.charAt(0).toUpperCase() + label.slice(1), url, "btn btn-sm z-depth-0")).filter(Boolean).join(" ")}</div>
+        <div class="links">${[link("Paper", paper.links?.paper || paper.links?.pdf), link("Code", paper.links?.code)].filter(Boolean).join(" ")}</div>
       </div>
     </article></li>`;
   }).join("");
@@ -85,10 +95,9 @@ function populateHomepage(cfg) {
   document.getElementById("cfg-news").innerHTML = [...news].sort((a, b) => b.date.localeCompare(a.date)).map((item) => `<li><strong>${escapeHtml(item.date)}:</strong> ${escapeHtml(item.text)}</li>`).join("");
 
   const experiences = cfg.experience || [];
-  showSection("experiences", experiences.length > 0);
+  showSection("internships", experiences.length > 0);
   document.getElementById("cfg-experience").innerHTML = experiences.map((item) => `<article class="experience-item">
-    <div class="entry-heading"><h3>${escapeHtml(item.role)}</h3><span class="entry-date">${escapeHtml(item.period)}</span></div>
-    <p>${escapeHtml(item.institution)}</p>
+    <div class="entry-heading"><h3>${escapeHtml(item.institution)}</h3><span class="entry-date">${escapeHtml(item.period)}</span></div>
     ${item.advisor ? `<p class="entry-detail">Supervised by ${escapeHtml(item.advisor)}</p>` : ""}
   </article>`).join("");
 
@@ -100,7 +109,7 @@ function populateHomepage(cfg) {
     <h3>${link(item.name, item.url) || escapeHtml(item.name)}</h3>
     <p>${escapeHtml(item.desc)}</p>
     <p class="project-tags">${(item.tags || []).map(escapeHtml).join(" · ")}</p>
-    <p class="project-link">${[link("Code / Demos", item.url), link("Paper", item.paper)].filter(Boolean).join(" | ")}</p>
+    <p class="project-link">${[link("Paper", item.paper), link("Code", item.url)].filter(Boolean).join(" | ")}</p>
     </div></article>`).join("");
 
   const honors = cfg.honors || [];

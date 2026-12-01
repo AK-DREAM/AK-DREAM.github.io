@@ -12,6 +12,7 @@
     <meta property="og:url" content="https://ak-dream.github.io/">
     <meta name="color-scheme" content="light">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script src="config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
@@ -20,22 +21,20 @@
     <div class="masthead"><div class="masthead-inner">
       <a class="site-name" href="#about">Ke Li</a>
       <nav class="top-nav" aria-label="Page sections">
-        <a href="#about">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#experiences">Experiences</a><a href="#honors">Honors and Awards</a><a href="#education">Education</a>
+        <a href="#about">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#internships">Internships</a><a href="#honors">Honors and Awards</a><a href="#education">Education</a>
       </nav>
     </div></div>
     <div class="wrapper">
       <header class="profile" aria-label="Profile">
         <a class="image avatar" href="#about" aria-label="About Ke Li"><img id="profile-photo" src="assets/photo.jpg" alt="Ke Li"></a>
         <h1 data-config="name">Ke Li (李可)</h1>
-        <p class="position" data-config="role">Undergraduate Student</p>
-        <p class="affiliation" data-config="university">Peking University</p>
-        <a id="profile-email" class="email" href="mailto:keli@stu.pku.edu.cn">keli@stu.pku.edu.cn</a>
-        <div class="profile-links" id="profile-links"></div>
+        <p class="author-bio" data-config="sidebarBio">Efficient AI and ML Systems</p>
+        <ul class="author-details" id="profile-links"></ul>
         <nav class="section-nav" aria-label="Sidebar sections" hidden>
           <a href="#about">About Me</a>
           <a href="#news" hidden>News</a>
           <a href="#publications" hidden>Publications and Preprints</a>
-          <a href="#experiences" hidden>Experiences</a>
+          <a href="#internships" hidden>Internships</a>
           <a href="#projects" hidden>Projects</a>
           <a href="#education" hidden>Education</a>
           <a href="#contact" hidden>Contact</a>
@@ -43,34 +42,34 @@
       </header>
       <section class="page-content" id="main-content" aria-label="Academic homepage">
         <div id="about" class="content-section">
-          <h2>About Me</h2>
-          <p data-config="bio">I am an undergraduate student in the Turing Class at Peking University. My research interests include multimodal AI, efficient inference algorithms, and machine learning systems.</p>
+          <h2>👋 About Me</h2>
+          <div id="about-bio"></div>
           <p id="research-interests"></p>
         </div>
         <div id="news" class="content-section" hidden>
-          <h2>News</h2>
+          <h2>🔥 News</h2>
           <ul class="news-list" id="cfg-news"></ul>
         </div>
         <div id="publications" class="content-section" hidden>
-          <h2 class="publications-heading">Publications</h2>
+          <h2 class="publications-heading">📝 Publications</h2>
           <div class="publications"><ol class="bibliography" id="cfg-publications"></ol></div>
         </div>
         <div id="projects" class="content-section" hidden>
-          <h2>Projects</h2>
+          <h2>🛠️ Projects</h2>
           <div id="cfg-projects"></div>
         </div>
-        <div id="experiences" class="content-section" hidden>
-          <h2>Experiences</h2><div id="cfg-experience"></div>
+        <div id="internships" class="content-section" hidden>
+          <h2>💻 Internships</h2><div id="cfg-experience"></div>
         </div>
         <div id="honors" class="content-section" hidden>
-          <h2>Honors and Awards</h2><ul id="cfg-honors" class="honors-list"></ul>
+          <h2>🎖️ Honors and Awards</h2><ul id="cfg-honors" class="honors-list"></ul>
         </div>
         <div id="education" class="content-section" hidden>
-          <h2>Education</h2>
+          <h2>📖 Education</h2>
           <div id="cfg-education"></div>
         </div>
         <div id="contact" class="content-section" hidden>
-          <h2>Contact</h2>
+          <h2>✉️ Contact</h2>
           <p id="contact-intro"></p>
           <p id="contact-links"></p>
         </div>
