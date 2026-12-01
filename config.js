@@ -7,7 +7,7 @@ const USER_CONFIG = {
   role: "Undergraduate Student",
   university: "Peking University",
   email: "keli@stu.pku.edu.cn",
-  bio: "I am Ke Li, a third-year CS undergraduate in the Turing Class at Peking University.\n\nMy research interests lie broadly in **Efficient AI and ML Systems**. I am interested in understanding how modern AI models and workloads behave, identifying opportunities for efficiency improvements, and translating these insights into practical algorithms and systems.\n\nPreviously, my research has focused on efficient multimodal and long-context inference, including adaptive computation scheduling for long-video understanding and KV-cache compression for reasoning VLMs.\n\nIf you are interested in discussing related topics, feel free to send me an email!",
+  bio: "I'm **Ke Li**, a third-year CS undergraduate in the Turing Class at Peking University.\n\nMy research interests lie broadly in **Efficient AI and ML Systems**. I'm interested in understanding how modern AI models and workloads behave, identifying opportunities for efficiency improvements, and translating these insights into practical algorithms and systems.\n\nPreviously, my research has focused on efficient multimodal and long-context inference, including adaptive computation scheduling for long-video understanding and KV-cache compression for reasoning VLMs.\n\nIf you are interested in discussing related topics, feel free to send me an email!",
   researchInterests: [],
   sidebarBio: "",
   location: "", // Add your preferred public location here.
@@ -96,7 +96,7 @@ const USER_CONFIG = {
     {
       date: "2026.12",
       badge: "Paper",
-      text: "EcoFrame (When and Where to Look) was accepted to the AAAI Conference on Artificial Intelligence (AAAI 2027)!",
+      text: "EcoFrame (When and Where to Look) was accepted to AAAI 2027!",
     },
     {
       date: "2026.11",
@@ -106,7 +106,7 @@ const USER_CONFIG = {
     {
       date: "2026.06",
       badge: "Internship",
-      text: "Started a research internship at the Center for Computational Evolutionary Intelligence, Duke University, supervised by Prof. Yiran Chen.",
+      text: "Started a summer research internship at Duke University, supervised by Prof. Yiran Chen.",
     },
     {
       date: "2026.04",
