@@ -9,7 +9,7 @@ const USER_CONFIG = {
   email: "keli@stu.pku.edu.cn",
   bio: "I am Ke Li, a third-year CS undergraduate in the Turing Class at Peking University.\n\nMy research interests lie broadly in **Efficient AI and ML Systems**. I am interested in understanding how modern AI models and workloads behave, identifying opportunities for efficiency improvements, and translating these insights into practical algorithms and systems.\n\nPreviously, my research has focused on efficient multimodal and long-context inference, including adaptive computation scheduling for long-video understanding and KV-cache compression for reasoning VLMs.",
   researchInterests: [],
-  sidebarBio: "Efficient AI and ML Systems",
+  sidebarBio: "",
   location: "", // Add your preferred public location here.
   affiliationLink: "", // Optional university or department page.
   photo: "assets/photo.jpg",
@@ -20,7 +20,7 @@ const USER_CONFIG = {
 
   // Leave any URL empty to hide that link.
   links: {
-    scholar: "",
+    scholar: "https://scholar.google.com/citations?hl=zh-CN&user=Vt6QzZQAAAAJ",
     github: "https://github.com/AK-DREAM",
     twitter: "",
     linkedin: "",
@@ -147,7 +147,7 @@ const USER_CONFIG = {
 
   honors: [
     { date: "2025.09", title: "John Hopcroft Scholarship", detail: "Peking University, 2024–2025 academic year" },
-    { date: "2024", title: "Gold Medal", detail: "ICPC Asia Shenyang Regional Contest" },
+    { date: "2024.11", title: "Gold Medal", detail: "ICPC Asia Shenyang Regional Contest" },
     { date: "2023.07", title: "Gold Medal (11th nationwide)", detail: "National Olympiad in Informatics (NOI), China" },
   ],
 

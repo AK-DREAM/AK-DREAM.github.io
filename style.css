@@ -49,7 +49,8 @@ strong { font-weight:700; }
 .abbr { position:relative; min-width:0; }
 .abbr>a { display:block; }
 .teaser { display:block; width:100%; height:190px; object-fit:contain; background:white; }
-.badge { display:inline-block; background:#224b8d; color:white; padding:2px 7px; font-size:.8rem; margin-top:8px; font-weight:600; }
+.badge { position:absolute; top:0; left:0; display:inline-block; background:#224b8d; color:white; padding:2px 7px; font-size:.8rem; font-weight:600; }
+.no-teaser .badge { position:static; }
 .title { line-height:1.45; font-size:1rem; font-weight:700; margin-bottom:7px; }
 .author { font-size:.875rem; line-height:1.5; margin-bottom:7px; }
 .periodical { font-size:.875rem; margin-bottom:8px; }
