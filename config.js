@@ -49,7 +49,7 @@ const USER_CONFIG = {
       imageAlt: "EcoFrame compared with existing static and iterative frame selection methods.",
       conference_short: "AAAI 2027",
       authors: "Ke Li*, Jiayu Chen*, Maoliang Li, Zihao Zheng, Hailong Zou, Hengyi Zhang, Xuanzhe Liu, Xiang Chen",
-      venue: "Accepted to the AAAI Conference on Artificial Intelligence (AAAI), 2027. (*Equal contribution)",
+      venue: "AAAI Conference on Artificial Intelligence (AAAI), 2027. (*Equal contribution)",
       links: {
         pdf: "https://arxiv.org/pdf/2608.03918",
         code: "https://github.com/AK-DREAM/EcoFrame",
@@ -72,7 +72,7 @@ const USER_CONFIG = {
       imageAlt: "MIRAGE hierarchical decomposition of prompts and images for multi-vector retrieval.",
       conference_short: "DAC 2026",
       authors: "Maoliang Li*, Ke Li*, Yaoyang Liu, Jiayu Chen, Zihao Zheng, Yinjun Wu, Chenchen Liu, Xiang Chen",
-      venue: "Proceedings of the 63rd ACM/IEEE Design Automation Conference (DAC), 2026. (*Equal contribution)",
+      venue: "The 63rd ACM/IEEE Design Automation Conference (DAC), 2026. (*Equal contribution)",
       links: {
         pdf: "https://arxiv.org/abs/2510.08976v3",
         code: "",
