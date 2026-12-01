@@ -104,11 +104,6 @@ const USER_CONFIG = {
       text: "Released TraceKV, our work on policy-preserving low-rank KV cache compression for reasoning vision-language models.",
     },
     {
-      date: "2026.08",
-      badge: "Preprint",
-      text: "Released EcoFrame (When and Where to Look), our work on adaptive visual evidence scheduling for efficient long-video understanding.",
-    },
-    {
       date: "2026.06",
       badge: "Internship",
       text: "Started a research internship at the Center for Computational Evolutionary Intelligence, Duke University, supervised by Prof. Yiran Chen.",
@@ -124,24 +119,9 @@ const USER_CONFIG = {
       text: "MIRAGE was accepted to the 63rd ACM/IEEE Design Automation Conference (DAC 2026)!",
     },
     {
-      date: "2025.09",
-      badge: "Award",
-      text: "Received the John Hopcroft Scholarship for the 2024-2025 academic year at Peking University.",
-    },
-    {
-      date: "2025.06",
-      badge: "Internship",
-      text: "Started a research internship at Penglai Lab at Tencent.",
-    },
-    {
       date: "2025.03",
       badge: "Research",
       text: "Joined the Intelligence Fusion Lab at Peking University as a research intern, supervised by Prof. Xiang Chen.",
-    },
-    {
-      date: "2023.07",
-      badge: "Award",
-      text: "Won a gold medal in the 2023 National Olympiad in Informatics (NOI) and was admitted to the Turing Class at Peking University.",
     },
   ],
 
