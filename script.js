@@ -1,195 +1,109 @@
-const themeToggle = document.getElementById("themeToggle");
-const html = document.documentElement;
+// Minimal Light's HTML layout, populated from the existing site configuration.
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character]);
+}
 
-const savedTheme = localStorage.getItem("theme") || "light";
-html.setAttribute("data-theme", savedTheme);
-updateThemeLabel();
-
-function updateThemeLabel() {
-  const label = document.querySelector(".theme-label");
-  if (label) {
-    label.textContent = html.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+function safeUrl(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value, window.location.href);
+    return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
   }
 }
 
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    updateThemeLabel();
-  });
+function link(label, url, className = "") {
+  const href = safeUrl(url);
+  return href ? `<a href="${escapeHtml(href)}" class="${className}">${escapeHtml(label)}</a>` : "";
 }
 
-document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((anchor) => {
-  anchor.addEventListener("click", function (event) {
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  if (typeof USER_CONFIG === "undefined") return;
-  populateSimpleFields(USER_CONFIG);
-  populateLists(USER_CONFIG);
-  populateContact(USER_CONFIG);
-  document.getElementById("current-year").textContent = new Date().getFullYear();
-});
-
-function setSectionVisibility(id, visible) {
-  const section = document.getElementById(id);
-  if (section) section.hidden = !visible;
-  document.querySelectorAll(`a[href="#${id}"]`).forEach((link) => {
-    link.hidden = !visible;
-  });
+function showSection(id, visible) {
+  document.getElementById(id).hidden = !visible;
+  document.querySelectorAll(`nav a[href="#${id}"]`).forEach((item) => { item.hidden = !visible; });
 }
 
-function populateSimpleFields(cfg) {
+function authorLine(authors, name) {
+  // The profile may include a Chinese name; match the English name in author lists.
+  const englishName = String(name).split(/[（(]/)[0].trim();
+  if (!englishName) return escapeHtml(authors);
+  return String(authors).split(englishName).map(escapeHtml).join(`<strong>${escapeHtml(englishName)}</strong>`);
+}
+
+function populateHomepage(cfg) {
   document.querySelectorAll("[data-config]").forEach((element) => {
-    const key = element.dataset.config;
-    if (key === "role_university") {
-      element.textContent = [cfg.role, cfg.university].filter(Boolean).join(" at ");
-    } else if (cfg[key] !== undefined) {
-      element.textContent = cfg[key];
-    }
+    element.textContent = cfg[element.dataset.config] || "";
   });
+  document.title = `${cfg.name} | ${cfg.university}`;
+  document.querySelector('meta[name="description"]').content = cfg.bio;
+  document.querySelector('meta[property="og:title"]').content = document.title;
+  document.querySelector('meta[property="og:description"]').content = cfg.bio;
 
-  if (cfg.name) document.title = `${cfg.name} | Personal Homepage`;
+  const photo = document.getElementById("profile-photo");
+  photo.parentElement.hidden = !safeUrl(cfg.photo);
+  if (safeUrl(cfg.photo)) photo.src = safeUrl(cfg.photo);
+  photo.alt = cfg.name;
+  const email = document.getElementById("profile-email");
+  email.hidden = !cfg.email;
+  email.textContent = cfg.email || "";
+  if (cfg.email) email.href = `mailto:${cfg.email}`;
 
-  const heroImage = document.querySelector(".hero-image");
-  if (heroImage) heroImage.hidden = false;
-  if (cfg.photo) {
-    const avatar = document.querySelector(".image-placeholder, .hero-photo");
-    if (avatar) {
-      avatar.innerHTML = `<img src="${cfg.photo}" alt="${cfg.name}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;
-    }
-  }
+  const labels = { cv: "CV", github: "GitHub", scholar: "Google Scholar", twitter: "X / Twitter", linkedin: "LinkedIn" };
+  const contacts = Object.entries(labels)
+    .map(([key, label]) => link(label, cfg.links?.[key]))
+    .filter(Boolean);
+  document.getElementById("profile-links").innerHTML = contacts.join('<span aria-hidden="true"> / </span>');
+  document.getElementById("contact-links").innerHTML = [link("Email", cfg.email ? `mailto:${cfg.email}` : ""), ...contacts].filter(Boolean).join(' · ');
+  document.getElementById("contact-intro").textContent = cfg.contactIntro || "Please feel free to reach out!";
+  showSection("contact", Boolean(cfg.email || contacts.length));
 
-  const stats = document.querySelector(".hero-stats");
-  if (stats) {
-    if (cfg.stats?.length) {
-      stats.hidden = false;
-      stats.innerHTML = cfg.stats
-        .map(
-          (stat) =>
-            `<div class="stat"><span class="stat-number">${stat.value}</span><span class="stat-label">${stat.label}</span></div>`,
-        )
-        .join("");
-    } else {
-      stats.hidden = true;
-    }
-  }
-}
-
-function boldName(authors, name) {
-  if (!name) return authors;
-  return authors.replace(name, `<strong>${name}</strong>`);
-}
-
-function populateLists(cfg) {
   const publications = cfg.publications || [];
-  const projects = cfg.projects || [];
+  showSection("publications", publications.length > 0);
+  document.getElementById("cfg-publications").innerHTML = publications.map((paper) => {
+    const image = safeUrl(paper.image);
+    const imageMarkup = image ? `<a href="${escapeHtml(image)}" aria-label="View full figure for ${escapeHtml(paper.title)}"><img src="${escapeHtml(image)}" class="teaser" alt="${escapeHtml(paper.imageAlt || paper.title)}" loading="lazy"></a>` : "";
+    const badge = paper.conference_short ? `<span class="badge">${escapeHtml(paper.conference_short)}</span>` : "";
+    const title = link(paper.title, paper.links?.pdf) || escapeHtml(paper.title);
+    return `<li><article class="pub-row${image || badge ? "" : " no-thumbnail"}">
+      ${image || badge ? `<div class="abbr${image ? "" : " no-teaser"}">${imageMarkup}${badge}</div>` : ""}
+      <div class="publication-text">
+        <div class="title">${title}</div>
+        <div class="author">${authorLine(paper.authors, cfg.name)}</div>
+        <div class="periodical"><em>${escapeHtml(paper.venue)}</em></div>
+        <div class="links">${Object.entries(paper.links || {}).map(([label, url]) => link(label === "pdf" ? "PDF" : label.charAt(0).toUpperCase() + label.slice(1), url, "btn btn-sm z-depth-0")).filter(Boolean).join(" ")}</div>
+      </div>
+    </article></li>`;
+  }).join("");
+
   const news = cfg.news || [];
+  showSection("news", news.length > 0);
+  document.getElementById("cfg-news").innerHTML = news.map((item) => `<li><strong>[${escapeHtml(item.date)}]</strong> ${escapeHtml(item.text)}</li>`).join("");
+
+  const experiences = cfg.experience || [];
+  showSection("experiences", experiences.length > 0);
+  document.getElementById("cfg-experience").innerHTML = experiences.map((item) => `<article class="experience-item">
+    <div class="entry-heading"><h3>${escapeHtml(item.role)}</h3><span class="entry-date">${escapeHtml(item.period)}</span></div>
+    <p>${escapeHtml(item.institution)}</p>
+    ${item.advisor ? `<p class="entry-detail">Supervised by ${escapeHtml(item.advisor)}</p>` : ""}
+  </article>`).join("");
+
+  const projects = cfg.projects || [];
+  showSection("projects", projects.length > 0);
+  document.getElementById("cfg-projects").innerHTML = projects.map((item) => `<article class="project-item">
+    <h3>${link(item.name, item.url) || escapeHtml(item.name)}</h3>
+    <p>${escapeHtml(item.desc)}</p>
+    <p class="project-tags">${(item.tags || []).map(escapeHtml).join(" · ")}</p>
+    ${item.url ? `<p class="project-link">${link("Project repository", item.url)}</p>` : ""}
+  </article>`).join("");
+
   const education = cfg.education || [];
-  const experience = cfg.experience || [];
-
-  setSectionVisibility("publications", publications.length > 0);
-  setSectionVisibility("projects", projects.length > 0);
-  setSectionVisibility("news", news.length > 0);
-  setSectionVisibility("experience", education.length + experience.length > 0);
-
-  const publicationsList = document.getElementById("cfg-publications");
-  if (publicationsList && publications.length) {
-    publicationsList.innerHTML = publications
-      .map(
-        (publication) => `
-          <article class="pub-card" data-year="${publication.year}">
-            <div class="pub-year">${publication.year}</div>
-            <div class="pub-content">
-              <div class="pub-header">
-                <h3 class="pub-title">${publication.title}</h3>
-                <div class="pub-links">${Object.entries(publication.links || {})
-                  .filter(([, url]) => Boolean(url))
-                  .map(([label, url]) => `<a href="${url}" class="pub-link">${label.toUpperCase()}</a>`)
-                  .join("")}</div>
-              </div>
-              <p class="pub-authors">${boldName(publication.authors, cfg.name)}</p>
-              <p class="pub-venue">${publication.venue}</p>
-            </div>
-          </article>`,
-      )
-      .join("");
-  }
-
-  const projectsGrid = document.getElementById("cfg-projects");
-  if (projectsGrid && projects.length) {
-    projectsGrid.innerHTML = projects
-      .map(
-        (project) => `
-          <article class="project-card">
-            <h3 class="project-title">${project.name}</h3>
-            <p class="project-desc">${project.desc}</p>
-            <div class="project-tags">${(project.tags || []).map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
-            ${project.url ? `<div class="project-links"><a class="project-link" href="${project.url}">View project</a></div>` : ""}
-          </article>`,
-      )
-      .join("");
-  }
-
-  const newsList = document.getElementById("cfg-news");
-  if (newsList && news.length) {
-    newsList.innerHTML = news
-      .map(
-        (item) => `
-          <div class="news-item">
-            <span class="news-date">${item.date}</span>
-            <div class="news-content"><span class="news-badge">${item.badge}</span><span class="news-text">${item.text}</span></div>
-          </div>`,
-      )
-      .join("");
-  }
-
-  const experienceGrid = document.getElementById("cfg-experience");
-  if (experienceGrid && education.length + experience.length) {
-    let content = "";
-    if (education.length) {
-      content += `<div class="exp-category"><h3>Education</h3>${education
-        .map(
-          (item) =>
-            `<div class="exp-item"><div class="exp-period">${item.period}</div><div class="exp-details"><h4>${item.degree}</h4><p>${item.institution}</p></div></div>`,
-        )
-        .join("")}</div>`;
-    }
-    if (experience.length) {
-      content += `<div class="exp-category"><h3>Experience</h3>${experience
-        .map(
-          (item) =>
-            `<div class="exp-item"><div class="exp-period">${item.period}</div><div class="exp-details"><h4>${item.role}</h4><p>${item.institution}</p></div></div>`,
-        )
-        .join("")}</div>`;
-    }
-    experienceGrid.innerHTML = content;
-  }
+  showSection("education", education.length > 0);
+  document.getElementById("cfg-education").innerHTML = education.map((item) => `<article class="education-item">
+    <div class="entry-heading"><h3>${escapeHtml(item.institution)}</h3><span class="entry-date">${escapeHtml(item.period)}</span></div>
+    <p>${escapeHtml(item.degree)}</p>
+  </article>`).join("");
 }
 
-function populateContact(cfg) {
-  const contact = document.getElementById("cfg-contact");
-  const links = [];
-
-  if (cfg.email) links.push({ label: "Email", url: `mailto:${cfg.email}` });
-  if (cfg.links?.github) links.push({ label: "GitHub", url: cfg.links.github });
-  if (cfg.links?.scholar) links.push({ label: "Google Scholar", url: cfg.links.scholar });
-  if (cfg.links?.twitter) links.push({ label: "X / Twitter", url: cfg.links.twitter });
-  if (cfg.links?.cv) links.push({ label: "CV", url: cfg.links.cv });
-
-  setSectionVisibility("contact", links.length > 0);
-  if (!contact || !links.length) return;
-
-  const linksContainer = contact.querySelector(".contact-links");
-  linksContainer.innerHTML = links
-    .map(({ label, url }) => `<a class="contact-item" href="${url}">${label}</a>`)
-    .join("");
-}
+if (typeof USER_CONFIG !== "undefined") populateHomepage(USER_CONFIG);

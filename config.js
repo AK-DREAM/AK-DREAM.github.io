@@ -7,8 +7,9 @@ const USER_CONFIG = {
   role: "Undergraduate Student",
   university: "Peking University",
   email: "keli@stu.pku.edu.cn",
-  bio: "I am a third-year undergraduate student in the Turing Class at School of EECS, Peking University. My research interests include multimodal AI, efficient inference, and machine learning systems.",
+  bio: "I am a third-year undergraduate student in the Turing Class at School of EECS, Peking University. My research interests include multimodal AI, efficient inference algorithms, and machine learning systems.",
   photo: "assets/photo.jpg",
+  contactIntro: "Please feel free to reach out if you are interested in chatting with me!",
 
   // Short numbers shown below the introduction. Keep empty to hide this block.
   stats: [],
@@ -25,6 +26,9 @@ const USER_CONFIG = {
     {
       year: 2026,
       title: "TraceKV: Policy-Preserving Low-Rank KV Cache Compression for Reasoning Vision-Language Models",
+      image: "assets/papers/tracekv.png",
+      imageAlt: "TraceKV framework: on-policy calibration, sensitivity-aware SVD, and global rank allocation.",
+      conference_short: "Preprint",
       authors: "Ke Li, Zishan Shao, Yiran Chen",
       venue: "In submission. arXiv preprint arXiv:2611.15569, 2026",
       links: {
@@ -35,8 +39,11 @@ const USER_CONFIG = {
     {
       year: 2026,
       title: "When and Where to Look: Adaptive Visual Evidence Scheduling for Efficient Long Video Understanding",
+      image: "assets/papers/ecoframe.png",
+      imageAlt: "EcoFrame compared with existing static and iterative frame selection methods.",
+      conference_short: "AAAI 2027",
       authors: "Ke Li*, Jiayu Chen*, Maoliang Li, Zihao Zheng, Hailong Zou, Hengyi Zhang, Xuanzhe Liu, Xiang Chen",
-      venue: "In submission. arXiv preprint arXiv:2608.03918, 2026. (*Equal contribution)",
+      venue: "Accepted to the AAAI Conference on Artificial Intelligence (AAAI), 2027. (*Equal contribution)",
       links: {
         pdf: "https://arxiv.org/pdf/2608.03918",
         code: "https://github.com/AK-DREAM/EcoFrame",
@@ -55,6 +62,9 @@ const USER_CONFIG = {
     {
       year: 2025,
       title: "MIRAGE: Runtime Scheduling for Multi-Vector Image Retrieval with Hierarchical Decomposition",
+      image: "assets/papers/mirage.png",
+      imageAlt: "MIRAGE hierarchical decomposition of prompts and images for multi-vector retrieval.",
+      conference_short: "DAC 2026",
       authors: "Maoliang Li*, Ke Li*, Yaoyang Liu, Jiayu Chen, Zihao Zheng, Yinjun Wu, Chenchen Liu, Xiang Chen",
       venue: "Proceedings of the 63rd ACM/IEEE Design Automation Conference (DAC), 2026. (*Equal contribution)",
       links: {
@@ -74,6 +84,11 @@ const USER_CONFIG = {
   ],
 
   news: [
+    {
+      date: "2026.12",
+      badge: "Paper",
+      text: "EcoFrame (When and Where to Look) was accepted to the AAAI Conference on Artificial Intelligence (AAAI 2027)!",
+    },
     {
       date: "2026.11",
       badge: "Preprint",
@@ -139,6 +154,7 @@ const USER_CONFIG = {
       period: "2026.06 - 2026.11",
       role: "Research Intern",
       institution: "Center for Computational Evolutionary Intelligence, Duke University",
+      advisor: "Prof. Yiran Chen",
     },
     {
       period: "2025.06 - 2025.08",
@@ -149,6 +165,7 @@ const USER_CONFIG = {
       period: "2025.03 - Present",
       role: "Research Intern",
       institution: "Intelligence Fusion Lab, Peking University",
+      advisor: "Prof. Xiang Chen",
     },
   ],
 };

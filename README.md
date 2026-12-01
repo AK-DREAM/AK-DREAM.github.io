@@ -1,17 +1,50 @@
 # Ke Li's personal homepage
 
-This repository hosts [ak-dream.github.io](https://ak-dream.github.io/).
+Live site: [ak-dream.github.io](https://ak-dream.github.io/).
 
-The site is based on the minimal `academic` theme from
-[Galaxy-Dawn/academic-homepage-templates](https://github.com/Galaxy-Dawn/academic-homepage-templates).
-Edit `config.js` to update the site's content.
+This site adapts the official **HTML version** of
+[yaoyao-liu/minimal-light](https://github.com/yaoyao-liu/minimal-light).
+The original theme's compiled styles and CC0 license are kept under
+`assets/vendor/minimal-light/`. Local layout adjustments live in `style.css`.
+The site is static HTML/CSS/JavaScript; no Jekyll build is required.
 
-## Customization
+## Editing content
 
-All homepage content lives in `config.js`:
+Edit `config.js`. Its existing format is preserved:
 
-- Update the basic identity fields at the top.
-- Replace the sample entries in `stats`, `publications`, `projects`, `news`, `education`, and `experience`.
-- Use an empty list (`[]`) to hide a section.
-- Use an empty string (`""`) to hide an optional link.
-- Put a profile photo or CV in an `assets` folder, then set `photo` or `links.cv` to its relative path.
+- Basic fields update the sidebar and About Me.
+- `news` is displayed in the order written; put new items first.
+- `publications` fills **Publications and Preprints**.
+- `experience` fills **Experiences** (optional `advisor` is supported).
+- `projects` fills the independent **Projects** section.
+- `education` fills **Education**.
+- `contactIntro` updates the contact paragraph.
+- Use `[]` to hide a section and `""` to hide an optional link.
+
+## Adding a paper figure
+
+Put the figure in `assets/papers/`, then add these fields to its publication:
+
+```js
+image: "assets/papers/your-paper.png",
+imageAlt: "Description of the figure.",
+conference_short: "AAAI 2027",
+```
+
+Clicking the thumbnail opens the full image. Figures use `object-fit: contain`
+so diagrams are never cropped. Papers without an image also render normally.
+The author's English name is highlighted even when the profile name includes Chinese.
+
+## Local preview and deployment
+
+From the repository root, run `python -m http.server 8080` and open
+[localhost:8080](http://localhost:8080/).
+
+GitHub Pages publishes `main / (root)` automatically after a push.
+The `.nojekyll` file keeps deployment buildless.
+
+```sh
+git add config.js assets/papers/
+git commit -m "Update homepage content"
+git push origin main
+```
