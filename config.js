@@ -49,7 +49,7 @@ const USER_CONFIG = {
       imageAlt: "EcoFrame compared with existing static and iterative frame selection methods.",
       conference_short: "AAAI 2027",
       authors: "Ke Li*, Jiayu Chen*, Maoliang Li, Zihao Zheng, Hailong Zou, Hengyi Zhang, Xuanzhe Liu, Xiang Chen",
-      venue: "AAAI Conference on Artificial Intelligence (AAAI), 2027. (*Equal contribution)",
+      venue: "The 41st AAAI Conference on Artificial Intelligence (AAAI), 2027. (*Equal contribution)",
       links: {
         pdf: "https://arxiv.org/pdf/2608.03918",
         code: "https://github.com/AK-DREAM/EcoFrame",
